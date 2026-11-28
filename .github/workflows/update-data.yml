@@ -26,7 +26,7 @@ jobs:
       - name: 시군구 통계 내려받기
         env:
           KOSIS_KEY: ${{ secrets.KOSIS_KEY }}
-        run: python scripts/fetch_kosis.py
+        run: python -u scripts/fetch_kosis.py
       - name: 바뀐 자료 저장
         run: |
           git config user.name "github-actions[bot]"

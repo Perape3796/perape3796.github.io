@@ -158,10 +158,32 @@ def ksic_names():
     log["tables"]["DT_1K52F01(분류목록)"] = {"org": "국가데이터처", "rows": len(recs)}
 
 
+def gyeongbuk_sigun():
+    """경상북도 「사업체조사」 산업소분류별/시군별 사업체수·종사자수 — 경북 시군은 서비스업까지 소분류로 공표된다."""
+    org, tbl = "216", "DT_H10005"
+    m = meta(org, tbl)
+    items = [x["ITM_ID"] for x in m if x["OBJ_ID"] == "ITEM"]
+    items = list(dict.fromkeys(items))
+    objs = []
+    for x in m:
+        if x["OBJ_ID"] != "ITEM" and x["OBJ_ID"] not in objs:
+            objs.append(x["OBJ_ID"])
+    recs, last_change = [], ""
+    for year in range(2020, 2025):
+        for itm in items:
+            data = rows(org, tbl, itm, ["ALL"] * len(objs), str(year), str(year))
+            for d in data:
+                last_change = max(last_change, d.get("LST_CHN_DE", ""))
+                recs.append([d["PRD_DE"], d["C1"], d["C1_NM"], d["C2"], d["C2_NM"], d["ITM_NM"], d["DT"]])
+            print(f"  {tbl} {year} {itm}: {len(data)}")
+    write("gyeongbuk_sigun_sobunryu.csv", ["연도", "지역코드", "지역", "산업코드", "산업", "항목", "값"], recs)
+    log["tables"][tbl] = {"org": "경상북도", "rows": len(recs), "last_change": last_change}
+
+
 def main():
     if not KEY:
         sys.exit("KOSIS_KEY is empty")
-    for job in (ksic_names, establishments_sido, mining_manufacturing, moel_establishments):
+    for job in (ksic_names, establishments_sido, mining_manufacturing, moel_establishments, gyeongbuk_sigun):
         try:
             job()
         except Exception as e:  # noqa: BLE001
