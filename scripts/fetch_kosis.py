@@ -1,12 +1,14 @@
 """국가통계포털(KOSIS) 시군구 통계 내려받기.
 
 GitHub Actions에서 실행하며, 인증키는 저장소 비밀값 KOSIS_KEY에서 읽는다(파일에 적지 않는다).
-결과는 data/raw/ 아래 CSV로 저장하고, 실행 기록은 data/raw/fetch_log.json에 남긴다.
+결과는 data/raw/ 아래 압축 CSV(.csv.gz)로 저장하고, 실행 기록은 data/raw/fetch_log.json에 남긴다.
 
-1) 국가데이터처 「광업·제조업조사」 시도(시군구)/산업분류별 주요지표(10명 이상), 2020~2024
-2) 고용노동부 「사업체노동실태현황」 시군구별(9개도·8개시) 산업별 사업체수·종사자수, 2017~2024
+1) 국가데이터처 「전국사업체조사」 시도·산업(세세분류까지)별 사업체수·종사자수, 2020~2024
+2) 국가데이터처 「광업·제조업조사」 시도(시군구)/산업분류(세세분류까지)별 주요지표(10명 이상), 2020~2024
+3) 고용노동부 「사업체노동실태현황」 시군구별(9개도·8개시) 산업별 사업체수·종사자수, 2017~2024
 """
 import csv
+import gzip
 import json
 import os
 import sys
@@ -62,33 +64,54 @@ def rows(org, tbl, itm, objs, start, end):
 
 def write(name, header, records):
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / name, "w", encoding="utf-8-sig", newline="") as f:
+    with gzip.open(OUT / (name + ".gz"), "wt", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(header)
         w.writerows(records)
-    print(f"wrote {name}: {len(records)} rows")
+    print(f"wrote {name}.gz: {len(records)} rows")
+
+
+def establishments_sido():
+    """전국사업체조사: 전국·17개 시도 × 모든 산업분류(세세분류까지) × 사업체수·종사자수."""
+    org, tbl = "101", "DT_1K52F01"
+    recs, last_change = [], ""
+    for year in range(2020, 2025):
+        for itm in ("T1", "T2"):
+            data = rows(org, tbl, itm, ["ALL", "ALL", "0"], str(year), str(year))
+            for d in data:
+                last_change = max(last_change, d.get("LST_CHN_DE", ""))
+                recs.append([d["PRD_DE"], d["C1"], d["C1_NM"].replace(" ", ""), d["C2"], d["C2_NM"], d["ITM_ID"], d["ITM_NM"], d["DT"]])
+            print(f"  {tbl} {year} {itm}: {len(data)}")
+    write("establishments_sido_2020_2024.csv", ["연도", "시도코드", "시도", "산업코드", "산업", "항목코드", "항목", "값"], recs)
+    log["tables"][tbl] = {"org": "국가데이터처", "rows": len(recs), "last_change": last_change}
 
 
 def mining_manufacturing():
+    """광업·제조업조사: 전국·시도·시군구 × 모든 산업분류(세세분류까지) × 사업체수·종사자수·출하액·부가가치."""
     org, tbl = "101", "DT_1FS1101"
     m = meta(org, tbl)
-    inds = [x["ITM_ID"] for x in m if x["OBJ_ID"] == "B"
-            and (x["ITM_ID"] in ("0", "B", "C") or (x["ITM_ID"].startswith("C") and len(x["ITM_ID"]) == 3))]
+    regions = [x for x in m if x["OBJ_ID"] == "A"]
+    n_ind = max(1, sum(1 for x in m if x["OBJ_ID"] == "B"))
+    size = max(1, 38000 // n_ind)  # 한 번에 4만 셀을 넘지 않게 지역을 나눈다
+    codes_all = [x["ITM_ID"] for x in regions]
+    groups = {i: codes_all[i:i + size] for i in range(0, len(codes_all), size)}
     items = ["T01", "T02", "T04", "T06"]
     recs, last_change = [], ""
     for year in range(2020, 2025):
         for itm in items:
-            data = rows(org, tbl, itm, ["ALL", "+".join(inds)], str(year), str(year))
-            for d in data:
-                last_change = max(last_change, d.get("LST_CHN_DE", ""))
-                recs.append([d["PRD_DE"], d["C1"], d["C1_NM"], d["C2"], d["C2_NM"], d["ITM_ID"], d["ITM_NM"],
-                             d.get("UNIT_NM", ""), d["DT"]])
-            print(f"  {tbl} {year} {itm}: {len(data)}")
+            for top, codes in groups.items():
+                data = rows(org, tbl, itm, ["+".join(codes), "ALL"], str(year), str(year))
+                for d in data:
+                    if d["DT"] in ("", "-"):
+                        continue
+                    last_change = max(last_change, d.get("LST_CHN_DE", ""))
+                    recs.append([d["PRD_DE"], d["C1"], d["C1_NM"], d["C2"], d["C2_NM"], d["ITM_ID"], d["ITM_NM"],
+                                 d.get("UNIT_NM", ""), d["DT"]])
+            print(f"  {tbl} {year} {itm}: {len(recs)} rows so far")
     write("mmc_sigungu_2020_2024.csv", ["연도", "지역코드", "지역", "산업코드", "산업", "항목코드", "항목", "단위", "값"], recs)
-    parents = {x["ITM_ID"]: x.get("UP_ITM_ID") or "" for x in m if x["OBJ_ID"] == "A"}
+    parents = {x["ITM_ID"]: [x["ITM_NM"], x.get("UP_ITM_ID") or ""] for x in regions}
     (OUT / "mmc_regions.json").write_text(json.dumps(parents, ensure_ascii=False), encoding="utf-8")
-    log["tables"][tbl] = {"org": "국가데이터처", "name": m[0].get("TBL_NM", "") if m else "", "rows": len(recs),
-                          "industries": len(inds), "last_change": last_change}
+    log["tables"][tbl] = {"org": "국가데이터처", "rows": len(recs), "regions": len(regions), "last_change": last_change}
 
 
 def moel_establishments():
@@ -138,7 +161,7 @@ def ksic_names():
 def main():
     if not KEY:
         sys.exit("KOSIS_KEY is empty")
-    for job in (ksic_names, mining_manufacturing, moel_establishments):
+    for job in (ksic_names, establishments_sido, mining_manufacturing, moel_establishments):
         try:
             job()
         except Exception as e:  # noqa: BLE001
