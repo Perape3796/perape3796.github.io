@@ -424,3 +424,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .seg .m-4, .legend .s4 { background: #6aabf1; } .seg .m-5, .legend .s5 { background: #84b9f3; }
 .stack { margin-right: 14px; margin-bottom: 14px; }
 .stat .v { font-size: clamp(1.35rem, 5.4vw, 1.9rem); white-space: nowrap; }
+.links-head { margin-top: 40px; }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.link { display: grid; gap: 2px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; min-width: 0; }
+.link b { font-size: 0.95rem; font-weight: 600; }
+.link span { font-size: 0.8rem; color: var(--muted); font-family: var(--f-mono); }
+@media (hover: hover) { .link:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); } }
+@media (max-width: 760px) { .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .links { grid-template-columns: minmax(0, 1fr); } }
