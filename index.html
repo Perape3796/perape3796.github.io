@@ -212,6 +212,8 @@ section.block { padding-block: 72px; border-top: 1px solid var(--line); }
 .cv dt { font-size: 0.85rem; font-weight: 600; color: var(--muted); padding-top: 2px; }
 .cv dd { margin: 0; display: grid; gap: 4px; }
 .cv dd small { color: var(--muted); font-size: 0.85rem; }
+.cv dd.list { gap: 12px; }
+.cv dd.list > div { display: grid; gap: 2px; }
 @media (max-width: 820px) { .profile { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media (max-width: 420px) { .cv .row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
@@ -453,8 +455,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="row"><dt>학력</dt><dd><span>영남대학교 행정학 박사(지역개발·부동산학 전공)</span><span>경제학사(경제금융학)</span></dd></div>
           <div class="row"><dt>경력</dt><dd><span>경북테크노파크(2016~), 현 산업정책기획실 선임연구원</span><small>기술사업화, 지역혁신클러스터육성, 혁신사업 기획. 지역기업혁신성장 바우처지원, 사업화신속지원(Fast-Track) 등 산업통상부·중소벤처기업부 정책지정사업 수행</small></dd></div>
           <div class="row"><dt>자격</dt><dd><span>산업통상부 등록 기술거래사</span></dd></div>
-          <div class="row"><dt>수상</dt><dd><span>산업통상부장관 표창(2026)</span><small>지역산업 진흥 및 균형발전에 기여한 공로</small></dd></div>
-          <div class="row"><dt>병역</dt><dd><span>육군 중위 전역</span><small>강원도 양구 최전방 GOP 부중대장</small></dd></div>
+          <div class="row"><dt>수상</dt><dd class="list"><div><span>산업통상부장관 표창(2026)</span><small>지역산업 진흥 및 균형발전에 기여한 공로</small></div><div><span>육군 제65보병연대장 표창(2011)</span><small>추계 진지공사 간 안정적인 공사 지원과 임무 수행으로 부대 전투력 향상에 기여</small></div><div><span>육군 제65보병연대 제2대대장 표창(2010)</span><small>연대 전술훈련 평가 간 작전계획 수립과 임무 수행으로 전투력 향상에 기여</small></div><div><span>한국자원봉사센터협의회장 표창(2010)</span><small>자원봉사활동 참여로 지역사회 발전에 기여</small></div><div><span>학군사관후보생 하계입영훈련 제1교육단장 표창(2009)</span><small>하계입영훈련 간 적극적인 훈련 참여로 교육성과 달성에 기여</small></div></dd></div>
+          <div class="row"><dt>병역</dt><dd><span>現 제50동원지원단 상비예비군 예비역 중위</span><span>대한민국 육군 중위 전역</span><small>21사단 65연대 2대대 7중대 부중대장(북한강중대, 강원도 양구 최전방 GOP), 8중대 2소대장(81mm 박격포)</small></dd></div>
         </dl>
       </div>
     </div>
