@@ -126,10 +126,19 @@ def moel_establishments():
     write("moel_sigungu_2017_2024.csv", ["연도", "구분", "지역코드", "지역", "상위지역코드", "산업코드", "산업", "항목코드", "항목", "값"], recs)
 
 
+def ksic_names():
+    """한국표준산업분류(제11차) 코드와 이름 — 전국사업체조사 표의 산업 분류 목록에서 가져온다."""
+    m = meta("101", "DT_1K52F01")
+    recs = [[x["ITM_ID"], x["ITM_ID"][1:] if len(x["ITM_ID"]) > 1 else x["ITM_ID"], x["ITM_NM"], x.get("UP_ITM_ID") or ""]
+            for x in m if x["OBJ_ID"] == "B"]
+    write("ksic11_names.csv", ["코드", "숫자코드", "분류명", "상위코드"], recs)
+    log["tables"]["DT_1K52F01(분류목록)"] = {"org": "국가데이터처", "rows": len(recs)}
+
+
 def main():
     if not KEY:
         sys.exit("KOSIS_KEY is empty")
-    for job in (mining_manufacturing, moel_establishments):
+    for job in (ksic_names, mining_manufacturing, moel_establishments):
         try:
             job()
         except Exception as e:  # noqa: BLE001
