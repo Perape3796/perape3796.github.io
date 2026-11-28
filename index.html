@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>박종혁 지역산업 통계</title>
-<meta name="description" content="경북·대경권 지역산업을 공공데이터로 분석하고 책과 자료로 공개합니다.">
+<title>경상북도 지역산업통계</title>
+<meta name="description" content="경상북도와 대경권의 지역산업을 공공데이터로 분석하고 지표의 뜻과 계산법을 풀어 쓰는 비영리 사이트입니다.">
+<meta name="theme-color" content="#1D5674">
+<meta name="application-name" content="경북산업통계">
+<meta name="apple-mobile-web-app-title" content="경북산업통계">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
@@ -28,6 +36,8 @@ img { max-width: 100%; }
   --cover-1: #1C3A52;
   --cover-2: #24494D;
   --cover-3: #3B4730;
+  --cover-4: #1B4A72;
+  --cover-5: #2E4A63;
   --f-display: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
   --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -37,14 +47,14 @@ img { max-width: 100%; }
   :root:not([data-theme="light"]) {
     --bg: #0E141A; --surface: #151D25; --ink: #E5EAEF; --muted: #9AA6B1; --line: #27323C;
     --accent: #86B9D6; --accent-soft: #19293A; --ochre: #E2AE55; --ochre-soft: #2A2215;
-    --cover-ink: #F2EFE7; --cover-1: #1C3A52; --cover-2: #24494D; --cover-3: #3B4730;
+    --cover-ink: #F2EFE7; --cover-1: #1C3A52; --cover-2: #24494D; --cover-3: #3B4730; --cover-4: #1B4A72; --cover-5: #2E4A63;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0E141A; --surface: #151D25; --ink: #E5EAEF; --muted: #9AA6B1; --line: #27323C;
   --accent: #86B9D6; --accent-soft: #19293A; --ochre: #E2AE55; --ochre-soft: #2A2215;
-  --cover-ink: #F2EFE7; --cover-1: #1C3A52; --cover-2: #24494D; --cover-3: #3B4730;
+  --cover-ink: #F2EFE7; --cover-1: #1C3A52; --cover-2: #24494D; --cover-3: #3B4730; --cover-4: #1B4A72; --cover-5: #2E4A63;
   color-scheme: dark;
 }
 
@@ -111,6 +121,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn.primary { background: var(--accent); color: var(--bg); }
 .btn.ghost { color: var(--accent); background: transparent; }
 .btn:hover { filter: brightness(1.08); }
+button.btn { font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+.hero-note { margin-top: 18px; font-size: 0.82rem; color: var(--muted); }
+.ios-hint { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
 
 /* 입지계수 시편 */
 .specimen { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px 26px 22px; }
@@ -155,6 +168,8 @@ section.block { padding-block: 72px; border-top: 1px solid var(--line); }
 .cover .t { font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; line-height: 1.4; margin-top: 10px; }
 .cover .a { margin-top: auto; font-size: 0.7rem; opacity: 0.85; }
 .c1 { background: var(--cover-1); } .c2 { background: var(--cover-2); } .c3 { background: var(--cover-3); }
+.c4 { background: var(--cover-4); } .c5 { background: var(--cover-5); }
+.books-sub { font-family: var(--f-display); font-size: 1.25rem; margin: 44px 0 16px; }
 .book-body { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .status { align-self: flex-start; font-size: 0.75rem; font-weight: 600; color: var(--ochre); background: var(--ochre-soft); padding: 3px 10px; border-radius: 999px; }
 .book h3 { font-family: var(--f-display); font-size: 1.3rem; line-height: 1.45; }
@@ -163,8 +178,8 @@ section.block { padding-block: 72px; border-top: 1px solid var(--line); }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
 .facts span b { color: var(--ink); font-weight: 600; margin-right: 6px; }
 @media (max-width: 600px) {
-  .book { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 18px; }
-  .cover { padding: 10px 9px; } .cover .t { font-size: 0.78rem; } .cover .k, .cover .a { font-size: 0.55rem; }
+  .book { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; }
+  .cover { width: 104px; padding: 10px 9px; } .cover .t { font-size: 0.74rem; } .cover .k, .cover .a { font-size: 0.55rem; }
   .book h3 { font-size: 1.1rem; }
   .book p.desc, .facts { grid-column: 1 / -1; }
 }
@@ -187,6 +202,33 @@ section.block { padding-block: 72px; border-top: 1px solid var(--line); }
 .matrix .cell span { color: var(--muted); font-size: 0.75rem; }
 .matrix .cell.lead { background: var(--accent-soft); border-color: transparent; }
 .matrix .xlab { grid-column: 2 / 4; text-align: center; color: var(--muted); font-size: 0.75rem; }
+
+/* 용어·지표 사전 */
+.dict { margin-top: 44px; }
+.dict-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+.dict-head h3 { font-family: var(--f-display); font-size: 1.35rem; }
+.dict-head p { color: var(--muted); font-size: 0.9rem; }
+.dict-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.dict-cat { display: grid; gap: 8px; min-width: 0; }
+.dict-cat h4 { margin: 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
+.dict-cat h4:not(:first-child) { margin-top: 12px; }
+details.term { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+details.term > summary { cursor: pointer; list-style: none; padding: 12px 16px; display: flex; align-items: baseline; gap: 10px; font-weight: 600; }
+details.term > summary::-webkit-details-marker { display: none; }
+details.term > summary small { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+details.term > summary::after { content: "+"; margin-left: auto; padding-left: 8px; color: var(--muted); font-family: var(--f-mono); }
+details.term[open] > summary::after { content: "−"; }
+.term-body { padding: 0 16px 16px; display: grid; gap: 10px; font-size: 0.92rem; min-width: 0; }
+.term-body .eqn { font-family: var(--f-mono); font-size: 0.82rem; background: var(--accent-soft); border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+.term-body .ex { border-left: 3px solid var(--ochre); padding-left: 12px; color: var(--muted); }
+.term-body ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.mini-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.mini { min-width: 0; font-size: 0.82rem; }
+table.mini th, table.mini td { padding: 7px 10px; }
+table.mini td:first-child { white-space: nowrap; }
+table.mini td.num, table.mini th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.mini td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 760px) { .dict-cols { grid-template-columns: minmax(0, 1fr); } }
 
 /* 지역산업 분석 */
 .dash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
@@ -214,6 +256,13 @@ section.block { padding-block: 72px; border-top: 1px solid var(--line); }
 .cv dd small { color: var(--muted); font-size: 0.85rem; }
 .cv dd.list { gap: 12px; }
 .cv dd.list > div { display: grid; gap: 2px; }
+.cv dd.cols { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); column-gap: 16px; row-gap: 6px; }
+.cv dd.list > .grp { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); }
+.cv dd.list > .grp:not(:first-child) { margin-top: 6px; }
+.who-top { display: flex; align-items: flex-end; gap: 18px; }
+.portrait { width: 104px; height: auto; aspect-ratio: 148 / 204; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); flex-shrink: 0; }
+.who .tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
+.who .tag + h3 { margin-top: 2px; }
 @media (max-width: 820px) { .profile { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media (max-width: 420px) { .cv .row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
@@ -233,7 +282,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="#top"><b>박종혁</b><span>지역산업 통계</span></a>
+    <a class="brand" href="#top"><b>경상북도 지역산업통계</b></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#books">저서</a>
       <a href="#indicators">지표 해설</a>
@@ -248,13 +297,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">행정학 박사 · 산업통상부 등록 기술거래사</p>
+        <p class="eyebrow">공공데이터로 읽는 경상북도 산업</p>
         <h1>어려운 통계를<br><em>누구나 읽을 수 있게</em></h1>
-        <p class="lead">경상북도와 대경권의 지역산업을 통계청·한국은행 등 공공데이터로 분석하고, 그 결과를 책과 자료로 공개합니다. 숫자마다 출처와 기준 연도를 함께 적습니다.</p>
+        <p class="lead">경상북도와 대경권의 지역산업을 국가데이터처(옛&nbsp;통계청)·한국은행 등의 공공데이터로 분석하고, 지표의 뜻과 계산법을 함께 풀어 씁니다. 숫자마다 출처와 기준 연도를 적습니다.</p>
         <div class="actions">
           <a class="btn primary" href="#books">저서 보기</a>
           <a class="btn ghost" href="#indicators">지표 해설 보기</a>
+          <button class="btn ghost" type="button" id="install-app" hidden>앱으로 설치</button>
         </div>
+        <p class="ios-hint" id="ios-hint" hidden>아이폰·아이패드에서는 사파리 아래쪽 공유 버튼을 누른 뒤 ‘홈 화면에 추가’를 고르면 앱처럼 쓸 수 있습니다.</p>
+        <p class="hero-note">경상북도청이나 경북테크노파크의 공식 누리집이 아니며, 공개된 공공데이터를 바탕으로 개인이 운영하는 비영리 사이트입니다.</p>
       </div>
 
       <aside class="specimen" aria-label="입지계수 계산 예시">
@@ -281,8 +333,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="block" id="books">
     <div class="wrap">
       <div class="sec-head">
-        <h2>저서</h2>
-        <p>공개 통계로 경북·대경권 산업을 풀어 쓴 개인 저서입니다. 모두 전자책으로 펴낼 예정입니다.</p>
+        <h2>저서와 연구보고서</h2>
+        <p>공개 통계로 경북·대경권 산업을 풀어 쓴 개인 저서와, 연구책임을 맡아 작성하고 있는 경북테크노파크 연구보고서입니다.</p>
       </div>
 
       <div class="books">
@@ -332,10 +384,49 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <span class="status">출간 준비 중</span>
             <h3>경상북도 식품산업 20년의 변화와 과제</h3>
             <p class="sub">공공데이터 분석</p>
-            <p class="desc">통계청과 한국은행의 20년 통계로 경북 식품산업을 품목별로 살펴봅니다. 경북 시군과 대구·대경권·전국을 비교하고, K-푸드와 경북의 연결 고리, 산업연관분석으로 본 고용 파급효과까지 담았습니다.</p>
+            <p class="desc">국가데이터처(옛&nbsp;통계청)와 한국은행의 20년 통계로 경북 식품산업을 품목별로 살펴봅니다. 경북 시군과 대구·대경권·전국을 비교하고, K-푸드와 경북의 연결 고리, 산업연관분석으로 본 고용 파급효과까지 담았습니다.</p>
             <div class="facts">
               <span><b>형태</b>전자책(e퍼플)</span>
               <span><b>독자</b>전공자·공공기관·공무원</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="books-sub">연구보고서</h3>
+      <div class="books">
+        <article class="book">
+          <div class="cover c4" aria-hidden="true">
+            <span class="k">2020–2024</span>
+            <span class="t">경상북도 주력산업 및 성장 전략보고서</span>
+            <span class="a">경북테크노파크</span>
+          </div>
+          <div class="book-body">
+            <span class="status">발간 준비 중 · 2026년 12월</span>
+            <h3>경상북도 주력산업 및 성장 전략보고서</h3>
+            <p class="sub">5대 주력산업 진단과 성장 전략</p>
+            <p class="desc">경상북도 5대 주력산업(미래차첨단소재부품, 이차전지모듈시스템, 지능형디지털부품, 차세대융합바이오산업, 첨단로봇시스템)을 한국표준산업분류 세세분류 업종까지 내려가 국가 공식 통계로 진단합니다. 17개 시도 비교와 22개 시군 분포를 바탕으로 비전과 추진전략, 실행과제를 정리합니다.</p>
+            <div class="facts">
+              <span><b>발간</b>경북테크노파크</span>
+              <span><b>연구책임</b>박종혁</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="book">
+          <div class="cover c5" aria-hidden="true">
+            <span class="k">KSIC · 5극3특</span>
+            <span class="t">대경권 지역혁신융복합단지 특화산업 분석 및 신규기획 유망업종 도출 보고서</span>
+            <span class="a">경북테크노파크</span>
+          </div>
+          <div class="book-body">
+            <span class="status">발간 준비 중 · 2026년 12월</span>
+            <h3>대경권 지역혁신융복합단지 특화산업 분석 및 신규기획 유망업종 도출 보고서</h3>
+            <p class="sub">대구·경북 특화업종의 전국·5극3특 권역·17개 시도 비교와 2027년 이후 신규기획 방향</p>
+            <p class="desc">전국사업체조사와 광업·제조업조사로 대경권 특화업종의 규모, 특화도, 성장성, 경쟁력을 전국·권역·시도·시군구와 비교하고, 2027년 이후 신규기획에 반영할 유망업종과 정책 방향을 제시합니다.</p>
+            <div class="facts">
+              <span><b>구분</b>지역혁신클러스터육성 정책지원 조사분석 보고서</span>
+              <span><b>연구책임</b>박종혁</span>
             </div>
           </div>
         </article>
@@ -347,7 +438,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="wrap">
       <div class="sec-head">
         <h2>지표 해설</h2>
-        <p>지역 산업을 평가할 때 쓰는 다섯 가지 질문과 대표 지표입니다. 각 지표는 하나만 보지 않고 함께 읽습니다.</p>
+        <p>지역 산업을 평가할 때 쓰는 다섯 가지 질문과 대표 지표입니다. 각 지표는 하나만 보지 않고 함께 읽습니다. 아래 용어·지표 사전에 KSIC 코드, 연평균 증가율(CAGR), 산업연관분석까지 산식과 예시를 함께 적었습니다.</p>
       </div>
 
       <div class="groups">
@@ -394,6 +485,209 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
         </div>
       </div>
+
+      <div class="dict" id="dictionary">
+        <div class="dict-head">
+          <h3>용어·지표 사전</h3>
+          <p>항목을 누르면 정의, 산식, 예시가 펼쳐집니다.</p>
+        </div>
+        <div class="dict-cols">
+          <div class="dict-cat">
+            <h4>기초 용어</h4>
+            <details class="term">
+              <summary>KSIC 코드 <small>한국표준산업분류</small></summary>
+              <div class="term-body">
+                <p>한국표준산업분류(KSIC, Korean Standard Industrial Classification)는 모든 사업체를 주된 경제활동에 따라 나눈 국가 표준 분류입니다. 국가데이터처가 관리하며 지금은 제11차 개정(2024년 7월 1일 시행)을 씁니다. 사업체·고용 통계와 정부 지원사업의 대상 업종이 모두 이 코드로 정해집니다.</p>
+                <div class="mini-wrap">
+                  <table class="mini">
+                    <thead><tr><th>단계</th><th>자릿수</th><th>예시</th><th>분류명</th></tr></thead>
+                    <tbody>
+                      <tr><td>대분류</td><td>영문 1자(A~U)</td><td class="num">C</td><td>제조업</td></tr>
+                      <tr><td>중분류</td><td>2자리</td><td class="num">30</td><td>자동차 및 트레일러 제조업</td></tr>
+                      <tr><td>소분류</td><td>3자리</td><td class="num">303</td><td>자동차 신품 부품 제조업</td></tr>
+                      <tr><td>세분류</td><td>4자리</td><td class="num">3033</td><td>자동차용 신품 동력 전달장치 및 전기장치 제조업</td></tr>
+                      <tr><td>세세분류</td><td>5자리</td><td class="num">30332</td><td>자동차용 신품 전기장치 제조업</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>자릿수가 늘수록 업종이 좁아집니다. 같은 ‘자동차’라도 중분류 30 전체를 보느냐 소분류 303(부품)만 보느냐에 따라 숫자가 크게 달라지므로, 표마다 어느 단계의 코드인지 함께 적습니다.</p>
+                <p class="ex">개정 때 코드가 바뀌거나 나뉘기도 합니다. 여러 해를 잇는 분석은 국가데이터처의 신구 분류 연계표로 코드를 맞춘 뒤 계산합니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>통계마다 숫자가 다른 이유</summary>
+              <div class="term-body">
+                <p>전국사업체조사는 종사자 1명 이상 사업체를, 광업·제조업조사는 종사자 10명 이상 사업체를 조사합니다. 고용보험 통계는 피보험자만 셉니다. 조사 대상과 기준 시점이 달라 같은 업종이라도 종사자 수가 다르게 나옵니다.</p>
+                <p class="ex">그래서 한 지표 안에서는 한 가지 통계만 쓰고, 어느 통계를 썼는지 표 아래에 적습니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>비공개(X) 값</summary>
+              <div class="term-body">
+                <p>사업체 수가 적어 개별 기업의 실적이 드러날 수 있는 칸은 통계법에 따라 공표되지 않습니다. 이 칸은 0이 아니므로 추정하거나 0으로 바꾸지 않고 ‘비공개’로 둡니다.</p>
+              </div>
+            </details>
+
+            <h4>특화·집적</h4>
+            <details class="term">
+              <summary>입지계수 <small>LQ</small></summary>
+              <div class="term-body">
+                <p>지역 안에서 그 산업이 차지하는 비중을 전국의 같은 비중과 견준 값입니다.</p>
+                <p class="eqn">LQ = (지역 해당 산업 종사자 ÷ 지역 전체 종사자) ÷ (전국 해당 산업 종사자 ÷ 전국 전체 종사자)</p>
+                <p class="ex">지역 일자리 중 자동차가 10%, 전국은 5%라면 LQ = 10% ÷ 5% = 2.0으로, 전국 평균의 두 배만큼 몰려 있다는 뜻입니다. 실무에서는 1.25 이상을 뚜렷한 특화로 보는 경우가 많습니다.</p>
+                <ul><li>종사자가 아주 적은 업종은 몇 명의 변화로도 값이 크게 흔들리므로 절대 규모와 함께 봅니다.</li></ul>
+              </div>
+            </details>
+            <details class="term">
+              <summary>전국 대비 점유율</summary>
+              <div class="term-body">
+                <p class="eqn">점유율 = 지역 해당 산업 종사자 ÷ 전국 해당 산업 종사자 × 100</p>
+                <p>입지계수가 ‘지역 안에서 얼마나 큰가’라면 점유율은 ‘전국 무대에서 얼마나 큰가’입니다. 입지계수가 높아도 점유율이 낮으면 소규모 특화로 봅니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>허핀달-허쉬만 지수 <small>HHI</small></summary>
+              <div class="term-body">
+                <p>한 산업이 전국 몇몇 지역에 얼마나 몰려 있는지를 나타냅니다.</p>
+                <p class="eqn">HHI = Σ(시군구별 점유율 %)²</p>
+                <p class="ex">한 곳에 100% 몰리면 10,000으로 가장 크고, 고르게 퍼질수록 작아집니다. 점유율 30%는 900, 5%는 25로 계산되어 큰 지역의 영향이 두드러집니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>현시비교우위지수 <small>RCA</small></summary>
+              <div class="term-body">
+                <p>입지계수와 같은 계산을 일자리 대신 수출액으로 한 값입니다.</p>
+                <p class="eqn">RCA = (지역 해당 품목 수출 ÷ 지역 전체 수출) ÷ (전국 해당 품목 수출 ÷ 전국 전체 수출)</p>
+                <p class="ex">1보다 크면 그 품목에 수출 경쟁력이 있다고 봅니다. 수출 통계는 품목 분류(HS 코드) 기준이므로 산업분류 연계표를 거쳐 업종과 맞춥니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>산업다양성 지수 <small>엔트로피</small></summary>
+              <div class="term-body">
+                <p class="eqn">엔트로피 지수 = −Σ(업종별 종사자 비중 × ln 업종별 종사자 비중)</p>
+                <p>모든 일자리가 한 업종에 있으면 0이고, 여러 업종에 고르게 나뉠수록 커집니다. 값이 클수록 특정 업종의 위기에 지역 전체가 덜 흔들립니다.</p>
+              </div>
+            </details>
+
+            <h4>성장성</h4>
+            <details class="term">
+              <summary>연평균 증가율 <small>CAGR</small></summary>
+              <div class="term-body">
+                <p>연평균 증가율(CAGR, Compound Annual Growth Rate)은 시작 연도부터 마지막 연도까지 해마다 같은 비율로 늘었다고 볼 때의 연간 증가율입니다. 기간이 서로 다른 업종이나 지역도 같은 잣대로 비교할 수 있습니다.</p>
+                <p class="eqn">CAGR = (마지막 연도 값 ÷ 시작 연도 값)<sup>1 ÷ 경과 연수</sup> − 1</p>
+                <p class="ex">종사자가 2004년 1,000명에서 2024년 2,000명이 되었다면 경과 연수는 20년이고, CAGR = 2<sup>1/20</sup> − 1 ≈ 3.5%입니다. ‘20년간 100% 증가’를 20으로 나눈 5%와는 다릅니다. 엑셀에서는 =RRI(20, 1000, 2000)으로 같은 값을 얻습니다.</p>
+                <ul>
+                  <li>경과 연수는 자료 개수가 아니라 연도 차이(2024 − 2004 = 20)입니다.</li>
+                  <li>중간 연도의 오르내림은 반영하지 않으므로 연도별 추이와 함께 봅니다.</li>
+                  <li>시작 값이 0이거나 비공개이면 계산하지 않습니다.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="term">
+              <summary>변이할당분석 <small>Shift-Share</small></summary>
+              <div class="term-body">
+                <p>지역 산업의 종사자 증감을 세 몫으로 나눕니다. 세 효과를 더하면 실제 증감과 같습니다.</p>
+                <p class="eqn">국가성장효과 = 기준연도 종사자 × 전국 전체 증가율</p>
+                <p class="eqn">산업구조효과 = 기준연도 종사자 × (전국 해당 산업 증가율 − 전국 전체 증가율)</p>
+                <p class="eqn">지역할당효과 = 기준연도 종사자 × (지역 해당 산업 증가율 − 전국 해당 산업 증가율)</p>
+                <p class="ex">일자리가 1,000개 늘었는데 국가성장효과 +300, 산업구조효과 +200, 지역할당효과 +500이라면 증가분의 절반은 그 지역이 같은 업종의 전국 평균보다 빠르게 성장한 몫입니다.</p>
+                <ul><li>지역할당효과는 통계적 분해값으로, 특정 정책의 인과효과를 뜻하지는 않습니다.</li></ul>
+              </div>
+            </details>
+          </div>
+
+          <div class="dict-cat">
+            <h4>산업연관분석 · 파급효과</h4>
+            <details class="term">
+              <summary>산업연관표와 투입계수</summary>
+              <div class="term-body">
+                <p>산업연관표는 한 해 동안 산업끼리 주고받은 재화와 서비스를 한 장의 표로 정리한 것입니다. 한국은행이 전국 산업연관표와 17개 시도의 지역산업연관표를 작성합니다.</p>
+                <p>표의 각 열을 그 산업의 총산출로 나누면, 그 산업이 1원어치를 만들 때 다른 산업에서 사 오는 몫인 투입계수가 됩니다. 투입계수를 모은 표를 A라고 씁니다.</p>
+                <p class="eqn">투입계수 a<sub>ij</sub> = j산업이 i산업에서 사 온 중간재 ÷ j산업 총산출</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>생산유발계수</summary>
+              <div class="term-body">
+                <p>어떤 산업의 최종수요가 1원 늘 때 모든 산업에서 직간접으로 늘어나는 생산의 합입니다. 재료를 만들기 위한 재료, 다시 그 재료의 재료로 이어지는 연쇄를 레온티에프 역행렬 한 번으로 계산합니다.</p>
+                <p class="eqn">생산유발계수 = (I − A)<sup>−1</sup> 의 열 합계</p>
+                <p>두 산업만 있는 경제로 예를 듭니다. 자동차 1원을 만들 때 자동차 0.10원·철강 0.20원을, 철강 1원을 만들 때 자동차 0.02원·철강 0.25원을 사 온다고 하면 역행렬은 다음과 같습니다.</p>
+                <div class="mini-wrap">
+                  <table class="mini">
+                    <thead><tr><th>구분</th><th class="num">자동차 수요 1원</th><th class="num">철강 수요 1원</th></tr></thead>
+                    <tbody>
+                      <tr><td>자동차 생산</td><td class="num">1.118</td><td class="num">0.030</td></tr>
+                      <tr><td>철강 생산</td><td class="num">0.298</td><td class="num">1.341</td></tr>
+                      <tr><td>생산유발계수(열 합계)</td><td class="num">1.416</td><td class="num">1.371</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="ex">자동차 수요가 1억 원 늘면 자동차 1.12억 원, 철강 0.30억 원 등 경제 전체에서 약 1.42억 원의 생산이 일어납니다. 처음 1억 원에 재료 구매 0.30억 원, 그 재료를 만들기 위한 구매 0.08억 원이 차례로 더해진 결과입니다. 설명을 위한 가상 수치입니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>부가가치유발계수</summary>
+              <div class="term-body">
+                <p>최종수요 1원이 경제 전체에 만들어 내는 부가가치(임금, 영업잉여 등)의 크기입니다. 산업별 부가가치율을 레온티에프 역행렬에 곱해 구합니다.</p>
+                <p class="ex">0.7이면 1억 원의 수요가 7천만 원의 부가가치를 만든다는 뜻입니다. 생산유발계수가 커도 이 값이 작으면 재료를 지역이나 나라 밖에서 많이 사 오는 구조입니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>취업유발계수와 고용유발계수</summary>
+              <div class="term-body">
+                <p>최종수요 10억 원이 늘 때 경제 전체에서 직간접으로 생기는 일자리 수(명)입니다. 산출액 10억 원당 취업자 수인 취업계수에 레온티에프 역행렬을 곱해 구합니다.</p>
+                <p class="ex">취업유발계수는 자영업자와 무급가족종사자를 포함하고, 고용유발계수는 임금근로자만 셉니다. 일자리 정책의 근거로 가장 많이 인용되는 값입니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>영향력계수와 감응도계수</summary>
+              <div class="term-body">
+                <p class="eqn">영향력계수 = 해당 산업 역행렬 열 합계 ÷ 전 산업 열 합계 평균</p>
+                <p class="eqn">감응도계수 = 해당 산업 역행렬 행 합계 ÷ 전 산업 행 합계 평균</p>
+                <p>영향력계수는 그 산업이 커질 때 다른 산업을 얼마나 끌어올리는지(후방연쇄효과), 감응도계수는 다른 산업이 커질 때 그 산업이 얼마나 함께 커지는지(전방연쇄효과)를 보여 줍니다. 두 값 모두 1보다 크면 다른 산업과 강하게 얽힌 산업입니다.</p>
+                <p class="ex">위 예에서 자동차의 영향력계수는 1.02, 철강의 감응도계수는 1.18입니다. 자동차는 다른 산업을 끌어올리는 쪽, 철강은 다른 산업이 커질 때 함께 커지는 쪽입니다.</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>지역산업연관표를 쓸 때 유의점</summary>
+              <div class="term-body">
+                <ul>
+                  <li>지역산업연관표는 시도 단위로 작성되므로, 시군구 분석에는 소속 시도의 계수를 씁니다.</li>
+                  <li>지역 안의 유발효과는 다른 지역에서 사 오는 몫이 빠지므로 전국표로 계산한 값보다 작게 나옵니다.</li>
+                  <li>계수는 표가 작성된 해의 산업 구조를 전제로 하므로, 기술이나 공급망이 크게 바뀐 업종은 해석에 주의합니다.</li>
+                </ul>
+              </div>
+            </details>
+
+            <h4>생산성</h4>
+            <details class="term">
+              <summary>노동생산성과 부가가치율</summary>
+              <div class="term-body">
+                <p class="eqn">노동생산성 = 부가가치 ÷ 종사자 수</p>
+                <p class="eqn">부가가치율 = 부가가치 ÷ 출하액 × 100</p>
+                <p>일자리의 양이 아니라 질을 봅니다. 시군구·업종별 부가가치는 광업·제조업조사(종사자 10명 이상)에만 있으므로 제조업에 한해 계산합니다.</p>
+              </div>
+            </details>
+
+            <h4>종합평가</h4>
+            <details class="term">
+              <summary>Z점수와 가중합산</summary>
+              <div class="term-body">
+                <p>입지계수(2.0)와 증가율(3.5%)처럼 단위가 다른 지표는 그대로 더할 수 없으므로, 평균에서 얼마나 떨어져 있는지로 바꾼 뒤 더합니다.</p>
+                <p class="eqn">Z점수 = (해당 값 − 평균) ÷ 표준편차</p>
+                <p class="eqn">종합점수 = Σ(지표군 가중치 × 지표군 Z점수 평균)</p>
+              </div>
+            </details>
+            <details class="term">
+              <summary>AHP <small>계층화 분석법</small></summary>
+              <div class="term-body">
+                <p>여러 기준의 중요도를 전문가 판단으로 정하는 방법입니다. 기준을 둘씩 짝지어 ‘특화도가 성장성보다 얼마나 중요한가’를 1(같음)부터 9(절대적으로 중요)까지로 묻고, 그 답으로 기준별 가중치를 계산합니다.</p>
+                <p class="ex">응답이 앞뒤가 맞는지 재는 일관성 비율이 0.1 이하인 응답만 씁니다.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -417,7 +711,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="dash-note">
           <h3>자료 원칙</h3>
           <ul>
-            <li>통계청 전국사업체조사 등 공공데이터만 씁니다.</li>
+            <li>국가데이터처 전국사업체조사 등 공공데이터만 씁니다.</li>
             <li>모든 표와 그래프 아래에 출처와 기준 연도를 적습니다.</li>
             <li>비공개 칸은 0으로 바꾸지 않고 비공개로 표시합니다.</li>
             <li>새 통계가 공표되면 수치를 다시 계산해 갱신합니다.</li>
@@ -430,13 +724,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section class="block" id="about">
     <div class="wrap">
       <div class="sec-head">
-        <h2>소개</h2>
-        <p>경북테크노파크에서 지역산업 정책과 혁신사업 기획을 맡고 있습니다. 비영리 지식 나눔으로 통계를 쉽게 풀어 쓰는 글을 씁니다.</p>
+        <h2>관리자 소개</h2>
+        <p>경상북도 지역산업통계는 박종혁이 개인 자격으로 운영하는 비영리 사이트입니다. 분석과 해설은 관리자 개인의 견해이며 경상북도나 경북테크노파크의 공식 입장과 다를 수 있습니다.</p>
       </div>
       <div class="profile">
         <div class="who">
-          <h3>박종혁</h3>
-          <p class="role">행정학 박사 · 경북테크노파크 선임연구원</p>
+          <div class="who-top">
+            <img class="portrait" src="profile.jpg" width="148" height="204" alt="관리자 박종혁 사진">
+            <div>
+              <p class="tag">관리자</p>
+              <h3>박종혁</h3>
+              <p class="role">행정학 박사 · 경북테크노파크 선임연구원</p>
+            </div>
+          </div>
           <div class="chips">
             <span>지역산업 정책</span>
             <span>공공데이터 분석</span>
@@ -452,11 +752,28 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </div>
         </div>
         <dl class="cv">
-          <div class="row"><dt>학력</dt><dd><span>영남대학교 행정학 박사(지역개발·부동산학 전공)</span><span>경제학사(경제금융학)</span></dd></div>
-          <div class="row"><dt>경력</dt><dd><span>경북테크노파크(2016~), 현 산업정책기획실 선임연구원</span><small>기술사업화, 지역혁신클러스터육성, 혁신사업 기획. 지역기업혁신성장 바우처지원, 사업화신속지원(Fast-Track) 등 산업통상부·중소벤처기업부 정책지정사업 수행</small></dd></div>
-          <div class="row"><dt>자격</dt><dd><span>산업통상부 등록 기술거래사</span></dd></div>
-          <div class="row"><dt>수상</dt><dd class="list"><div><span>산업통상부장관 표창(2026)</span><small>지역산업 진흥 및 균형발전에 기여한 공로</small></div><div><span>육군 제65보병연대장 표창(2011)</span><small>추계 진지공사 간 안정적인 공사 지원과 임무 수행으로 부대 전투력 향상에 기여</small></div><div><span>육군 제65보병연대 제2대대장 표창(2010)</span><small>연대 전술훈련 평가 간 작전계획 수립과 임무 수행으로 전투력 향상에 기여</small></div><div><span>한국자원봉사센터협의회장 표창(2010)</span><small>자원봉사활동 참여로 지역사회 발전에 기여</small></div><div><span>학군사관후보생 하계입영훈련 제1교육단장 표창(2009)</span><small>하계입영훈련 간 적극적인 훈련 참여로 교육성과 달성에 기여</small></div></dd></div>
-          <div class="row"><dt>병역</dt><dd><span>現 제50동원지원단 상비예비군 예비역 중위</span><span>대한민국 육군 중위 전역</span><small>21사단 65연대 2대대 7중대 부중대장(북한강중대, 강원도 양구 최전방 GOP), 8중대 2소대장(81mm 박격포)</small></dd></div>
+          <div class="row"><dt>학력</dt><dd class="list"><div><span>영남대학교 대학원 행정학 박사(2026)</span><small>지역개발 및 부동산학</small></div><div><span>영남대학교 대학원 행정학 석사(2022)</span><small>지역개발 및 부동산학</small></div><div><span>영남대학교 경제학사(2010)</span><small>경제금융 전공</small></div></dd></div>
+          <div class="row"><dt>경력</dt><dd class="list"><div><span>경북테크노파크 산업정책기획실 선임연구원</span><small>2026.01 ~ 현재</small></div><div><span>경북테크노파크 혁신사업기획센터(옛 혁신사업기획팀) 전임·선임연구원</span><small>2021.03 ~ 2025.12 · 2023.11 선임연구원 승진</small></div><div><span>경북테크노파크 혁신성장지원팀(옛 입주기업지원팀) 주임·전임연구원</span><small>2019.01 ~ 2021.02</small></div><div><span>경북테크노파크 기술사업화팀 사원·주임</span><small>2016.01 입사 · 2016.10 ~ 2018.12</small></div><div><span>대한민국 육군 소대장·부중대장(중위)</span><small>2010.03 ~ 2012.06</small></div><div><span>주요 업무</span><small>기술사업화, 지역혁신클러스터육성, 혁신사업 기획. 지역기업혁신성장 바우처지원, 사업화신속지원(Fast-Track) 등 산업통상부·중소벤처기업부 정책지정사업 수행</small></div></dd></div>
+          <div class="row"><dt>자격</dt><dd class="cols"><span>기술거래사(2022)</span><span>창업지도사(2019)</span><span>기술경영사(2018)</span><span>기술평가사(2017)</span><span>펀드투자상담사(2013)</span><span>유통관리사(2011)</span></dd></div>
+          <div class="row"><dt>수상</dt><dd class="list">
+            <span class="grp">정부·지자체</span>
+            <div><span>산업통상부장관 표창(2026)</span><small>지역산업 진흥 및 균형발전에 기여</small></div>
+            <div><span>경상북도지사 표창(2019)</span><small>2019년 지역전략산업육성사업을 추진해 지역기업 일자리 창출과 지역경제 활성화에 기여</small></div>
+            <span class="grp">경북테크노파크</span>
+            <div><span>우수사례 경진대회 최우수상(2025)</span><small>미국 관세발 위기 대응 기술지원 및 수출성과</small></div>
+            <div><span>우수직원 표창(2024)</span><small>맡은 바 직무를 성실히 수행하고 법인의 발전에 기여</small></div>
+            <div><span>인권경영 슬로건 공모전 우수상(2022)</span><small>「존중과 배려의 조직문화 확산을 선도하는 경북TP」</small></div>
+            <div><span>우수사례 경진대회 최우수상(2020)</span></div>
+            <span class="grp">군·예비군</span>
+            <div><span>제50동원지원단장 표창(2017, 2013)</span><small>동원훈련 간 제반규정 준수와 적극적인 훈련 참여로 동원훈련의 질적 향상에 기여</small></div>
+            <div><span>육군 제65보병연대장 표창(2011)</span><small>추계 진지공사 간 안정적인 공사 지원과 임무 수행으로 부대 전투력 향상에 기여</small></div>
+            <div><span>육군 제65보병연대 제2대대장 표창(2010)</span><small>연대 전술훈련 평가 간 작전계획 수립과 임무 수행으로 전투력 향상에 기여</small></div>
+            <div><span>학생군사교육단 제1교육단장 표창(2009)</span><small>학군사관후보생 하계입영훈련 간 적극적인 훈련 참여로 교육성과 달성에 기여</small></div>
+            <span class="grp">사회공헌</span>
+            <div><span>대한적십자사 헌혈유공장 은장(2013)</span></div>
+            <div><span>한국자원봉사센터중앙회장 표창(2010)</span><small>현 한국자원봉사센터협회 · 자원봉사활동 참여로 지역사회 발전에 기여</small></div>
+          </dd></div>
+          <div class="row"><dt>병역</dt><dd><span>現 제50동원지원단 상비예비군 예비역 중위</span><span>대한민국 육군 보병 중위 전역(2010.03 ~ 2012.06)</span><small>21사단 65연대 2대대 7중대 부중대장(북한강중대, 강원도 양구 최전방 GOP), 8중대 2소대장(81mm 박격포)</small></dd></div>
         </dl>
       </div>
     </div>
@@ -472,7 +789,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <table>
           <thead><tr><th>기관</th><th>자료</th><th>쓰임</th></tr></thead>
           <tbody>
-            <tr><td>통계청</td><td>전국사업체조사, 광업제조업조사, 기업생멸행정통계</td><td>종사자·사업체, 부가가치, 창업·생존율</td></tr>
+            <tr><td>국가데이터처<br><small>(옛&nbsp;통계청)</small></td><td>전국사업체조사, 광업제조업조사, 기업생멸행정통계</td><td>종사자·사업체, 부가가치, 창업·생존율</td></tr>
             <tr><td>한국은행</td><td>지역산업연관표, 경제통계시스템(ECOS)</td><td>생산·부가가치·취업 유발효과</td></tr>
             <tr><td>금융감독원</td><td>전자공시시스템(DART)</td><td>상장기업 업종·소재지·매출액</td></tr>
             <tr><td>한국산업단지공단</td><td>전국 등록공장 현황</td><td>시군구·업종별 공장 수</td></tr>
@@ -489,8 +806,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 <footer>
   <div class="wrap">
-    <span>© 2026 박종혁</span>
-    <span>공공데이터를 가공한 자료입니다. 원자료는 각 기관 누리집에서 확인할 수 있습니다.</span>
+    <span>© 2026 경상북도 지역산업통계 · 관리자 박종혁</span>
+    <span>공공데이터를 가공한 자료입니다. 원자료는 각 기관 누리집에서 확인할 수 있습니다. 내용은 관리자 개인의 견해이며 관련 기관의 공식 입장이 아닙니다.</span>
   </div>
 </footer>
 
@@ -511,6 +828,31 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     } catch (e) { selectIt(); }
     setTimeout(function () { btn.textContent = "복사"; }, 2000);
   });
+})();
+
+(function () {
+  var btn = document.getElementById("install-app");
+  var hint = document.getElementById("ios-hint");
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferred = e;
+    if (btn && !standalone) btn.hidden = false;
+  });
+  if (btn) btn.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function () { deferred = null; btn.hidden = true; });
+  });
+  window.addEventListener("appinstalled", function () { if (btn) btn.hidden = true; });
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (hint && ios && !standalone) hint.hidden = false;
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 })();
 </script>
 </body>

@@ -1,0 +1,18 @@
+{
+  "name": "경상북도 지역산업통계",
+  "short_name": "경북산업통계",
+  "description": "경상북도와 대경권의 지역산업을 공공데이터로 분석하고 지표의 뜻과 계산법을 풀어 쓰는 비영리 사이트",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F6F8",
+  "theme_color": "#1D5674",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
